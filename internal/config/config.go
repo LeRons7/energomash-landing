@@ -26,7 +26,7 @@ func Load() *Config {
 		env = "dev"
 	}
 
-	dbURI := os.Getenv("DB_URI")
+	dbURI := os.Getenv("DATABASE_URI")
 	if dbURI == "" {
 		dbURI = "postgres://postgres:ПАРОЛЬ@localhost:5432/landing_db?sslmode=disable"
 	}
