@@ -56,7 +56,7 @@ func main() {
 	mux.Handle("POST /admin/photos", middleware.RequireAuth(http.HandlerFunc(h.UploadPhoto)))
 	mux.Handle("DELETE /admin/photos/{id}", middleware.RequireAuth(http.HandlerFunc(h.DeletePhoto)))
 
-	frontendFS := http.FileServer(http.Dir("../"))
+	frontendFS := http.FileServer(http.Dir("./public"))
 	mux.Handle("GET /", frontendFS)
 
 	corsHandler := middleware.CORS(mux)

@@ -14,6 +14,7 @@ WORKDIR /root/
 
 COPY --from=builder /app/landing-backend .
 COPY --from=builder /app/uploads ./uploads
+COPY --from=builder /app/public ./public
 
 EXPOSE 8080
 CMD ["./landing-backend"]

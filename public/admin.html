@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ-панель | Энергомаш</title>
+    <style>
+        :root { --primary-blue: #0A4A8C; --accent-orange: #F97316; }
+        body { font-family: 'Inter', sans-serif; background-color: #F8FAFC; margin: 0; padding: 20px; }
+        .container { max-width: 900px; margin: 0 auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .hidden { display: none !important; }
+
+        .login-box { display: flex; flex-direction: column; gap: 15px; max-width: 300px; margin: 0 auto; }
+        .login-box input { padding: 12px; border: 1px solid #ccc; border-radius: 6px; font-size: 16px; }
+        .btn { padding: 12px 20px; background: var(--primary-blue); color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 16px; transition: 0.3s; }
+        .btn:hover { background: #083a6f; }
+        .btn-orange { background: var(--accent-orange); }
+        .btn-orange:hover { background: #ea6a06; }
+        .btn-red { background: #ef4444; }
+
+        .admin-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 2px solid #eee; padding-bottom: 15px; }
+        .upload-area { display: flex; gap: 10px; margin-bottom: 20px; }
+        .photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; }
+        .photo-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px; text-align: center; }
+        .photo-card img { width: 100%; height: 150px; object-fit: cover; border-radius: 6px; margin-bottom: 10px; }
+        .error-msg { color: #ef4444; font-size: 14px; text-align: center; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="loginBlock">
+        <h2 style="text-align: center; color: var(--primary-blue);">Вход в админ-панель</h2>
+        <div class="login-box">
+            <input type="text" id="username" placeholder="Логин" value="admin">
+            <input type="password" id="password" placeholder="Пароль">
+            <button type="button" class="btn" id="loginBtn">Войти</button>
+            <p id="loginError" class="error-msg hidden"></p>
+        </div>
+    </div>
+
+    <div id="adminBlock" class="hidden">
+        <div class="admin-header">
+            <h2 style="color: var(--primary-blue); margin: 0;">Управление галереей</h2>
+            <button type="button" class="btn btn-red" id="logoutBtn" style="padding: 8px 15px;">Выйти</button>
+        </div>
+
+        <div class="upload-area">
+            <input type="file" id="photoInput" accept="image/jpeg, image/png, image/webp">
+            <button type="button" class="btn btn-orange" id="uploadBtn">Загрузить фото</button>
+        </div>
+        <p id="uploadError" class="error-msg hidden"></p>
+
+        <div class="photo-grid" id="photoList">
+        </div>
+    </div>
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>
