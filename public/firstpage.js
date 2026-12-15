@@ -4,7 +4,7 @@ document.addEventListener("DOMContentLoaded", async function() {
 
     if (stage) {
         try {
-            const response = await fetch('http://localhost:8080/api/photos');
+            const response = await fetch('/api/photos');
             const photos = await response.json();
 
             if (photos && photos.length > 0) {
@@ -15,7 +15,7 @@ document.addEventListener("DOMContentLoaded", async function() {
                     div.className = 'carousel-item';
                     if (index === 0) div.classList.add('active');
 
-                    div.innerHTML = `<img src="http://localhost:8080/uploads/${photo.filename}" alt="Работа">`;
+                    div.innerHTML = `<img src="/uploads/${photo.filename}" alt="Работа">`;
                     stage.appendChild(div);
                 });
             }

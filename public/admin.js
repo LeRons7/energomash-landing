@@ -1,4 +1,4 @@
-const API_URL = 'http://localhost:8080';
+const API_URL = '';
 
 const loginBlock = document.getElementById('loginBlock');
 const adminBlock = document.getElementById('adminBlock');
